@@ -28,7 +28,6 @@ for i in genFiles:
 for i in SetOfDirNames:
    if not os.path.isdir(i):
        os.mkdir(i)
-#    os.rmdir(i)
 
 fileNames=generatorForDirFiles(listOfDirFiles)
 
