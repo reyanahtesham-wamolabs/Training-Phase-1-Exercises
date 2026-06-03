@@ -20,18 +20,18 @@ genFiles=generatorForDirFiles(listOfDirFiles)
 
 SetOfDirNames=set({})
 
+#Making Directories with the extension names
 for i in genFiles:
     temp=i.split(".")
     if(len(temp)>1):
         SetOfDirNames.add(temp[1])    
-
 for i in SetOfDirNames:
    if not os.path.isdir(i):
        os.mkdir(i)
-#    os.rmdir(i)
 
 fileNames=generatorForDirFiles(listOfDirFiles)
 
+#Moving files to folders with respect to their extentions
 for fileName in fileNames:
     temp=fileName.split(".")
     folderName=""
