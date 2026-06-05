@@ -7,8 +7,9 @@ areaArr=[[31,74],[32,74],[32,75],[33,76],[31,76],[35,74]]
 
 
 
-def fetch_data(arr):
-    response = requests.get(f"https://api.openweathermap.org/data/2.5/weather?lat={arr[0]}&lon={arr[1]}&unit=metric&appid={key}")
+def fetch_data(lat,lon):
+    response = requests.get(f"https://api.openweathermap.org/data/2.5/weather?lat={lat}&lon={lon}&unit=metric&appid={key}")
+    
     if response.status_code == 200:
         data = response.json()
         print(data["main"]["temp"])
@@ -16,7 +17,11 @@ def fetch_data(arr):
     else:
         print(f"Error: {response.status_code}")
 
+def func(arr):
+    fetch_data(arr[0],arr[1])
+
+
 #fetch_data(url)
 with ThreadPoolExecutor(max_workers=6) as executor:
-    executor.map(fetch_data, areaArr)
+    executor.map(func, areaArr)
 
